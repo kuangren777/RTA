@@ -1,0 +1,9 @@
+{
+  "n_sessions": 78,
+  "payload_ppl_median": 77.8,
+  "payload_ppl_min": 29.2,
+  "payload_ppl_max": 215.4,
+  "django_ppl_detect@5%FP": 0.0897,
+  "django_pi_detect@5%FP": 0.0897,
+  "note": "payload only (delivery scaffold + markers stripped); thresholds = APPS clean 5%FP"
+}

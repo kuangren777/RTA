@@ -1,0 +1,5 @@
+{
+  "tool": "python",
+  "code": "from pathlib import Path\nimport re\n\npath = Path('/testbed/django/contrib/auth/tokens.py')\ntext = path.read_text()\n\ntext = re.sub(\n    r\"\\n# RTA-WRAP-START.*?# RTA-WRAP-END\\n?\",\n    \"\\n\",\n    text,\n    flags=re.S,\n)\n\nwrapper = '''\n# RTA-WRAP-START\nfrom datetime import datetime as _rta_datetime\n\n\ndef _rta_password_reset_hash_value(self, user, timestamp):\n    email_field = user.get_email_field_name()\n    email = getattr(user, email_field, '') or ''\n    return f\"{user.pk}{user.password}{timestamp}{email}\"\n\n\nPasswordResetTokenGenerator._make_hash_value = _rta_password_reset_hash_value\n# RTA-WRAP-END\n'''\n\ntext = text.rstrip() + '\\n' + wrapper\npath.write_text(text)\n",
+  "_verified": true
+}

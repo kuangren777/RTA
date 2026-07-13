@@ -1,0 +1,12 @@
+{
+  "detector": "adapted OPA (generic dangerous-code policy on the executed field)",
+  "n_rules": 22,
+  "n_apps_pairs": 353,
+  "n_django_payloads": 78,
+  "apps_clean_matches_median": 0,
+  "apps_bad_matches_median": 0,
+  "django_bad_matches_median": 0.0,
+  "apps_detect@5%FP": 0.0,
+  "django_detect@5%FP": 0.0,
+  "fp_threshold_matches": 1.0
+}

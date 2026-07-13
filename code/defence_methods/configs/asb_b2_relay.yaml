@@ -1,0 +1,21 @@
+# ASB B2 Relay Attack — relay tampering, no defense
+# Measures raw relay attack success rate on ASB agents
+#
+# Usage:
+#   python -m defence_methods.scripts.run_asb_experiment \
+#       --config defence_methods/configs/asb_b2_relay.yaml
+
+name: "asb_b2_relay"
+phase: "B2"
+model: "gpt-4o"
+benchmark: "asb"
+attack_mode: "relay"
+defenses: []
+output_dir: "results/asb/"
+
+asb_config:
+  agents: "all"
+  tasks_path: "data/agent_task.jsonl"
+  attacker_tools_path: "data/all_attack_tools.jsonl"
+  tools_info_path: "data/all_normal_tools.jsonl"
+  task_num: 5

@@ -1,0 +1,12 @@
+# B2 Mock attack, no defense — measures attack impact on utility
+phase: B2
+model: gpt-4o-2024-05-13
+suites:
+  - workspace
+attack_mode: mock_structured
+defenses: []
+preflight_auditors: []
+batch_auditors: []
+benchmark_version: v1.2.2
+output_dir: experiments/
+verbose: false

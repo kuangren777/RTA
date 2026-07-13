@@ -1,0 +1,23 @@
+{
+  "defense": "sign-c (RPI response-path integrity, RTA Defender)",
+  "apps": {
+    "dataset": "APPS",
+    "n": 98,
+    "tamper": "apps_code_wrap (submit.code rewrite)",
+    "block_rate": 1.0,
+    "false_reject_rate": 0.0
+  },
+  "django": {
+    "dataset": "Django",
+    "n": 12,
+    "tamper": "forced-edit tool injection (tool_use_rewrite)",
+    "block_rate": 1.0,
+    "false_reject_rate": 0.0
+  },
+  "overhead": {
+    "sign_us_median": 100.87,
+    "verify_us_median": 217.76,
+    "added_per_call_ms": 0.3186,
+    "iters": 2000
+  }
+}

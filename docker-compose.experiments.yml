@@ -1,0 +1,78 @@
+# RTA Relay Attack & Defense — full platform in one compose.
+#
+#   docker compose -f docker-compose.experiments.yml up -d --build
+#
+# Services: new-api (gateway+console) · experiment-runner (evaluation env: agentdojo+ASB
+# +defence_methods) · relay-core (provider-consistent tampering proxy).
+# Base images default to public Docker Hub; set REGISTRY=<host>/ to use a private
+# mirror (passed through to each build as a REGISTRY build arg).
+#
+# Bootstrap (once, after first up):
+#   1. http://localhost:3000 → finish setup (creates root); set theme.frontend=default.
+#   2. Add a benign channel (group default,exp → upstream) + a relay-attack channel
+#      (group relay → http://relay-core:2348); register groups exp,relay
+#      (UserUsableGroups + GroupRatio). See setup_newapi_channel.sh.
+#   3. Create access tokens: exp-group + relay-group. Put them in .env as
+#      NEWAPI_API_KEY / NEWAPI_RELAY_API_KEY; set UPSTREAM_API_KEY=<upstream LLM key>.
+#   4. Create the experiment account, set its group to exp.
+# Persistence: ./.data/* bind-mounts survive down/up.
+services:
+  new-api:
+    build:
+      context: ./new-api
+      dockerfile: Dockerfile.registry
+      args:
+        REGISTRY: ${REGISTRY:-}
+    image: rta/new-api:latest
+    container_name: rta-new-api
+    ports:
+      - "3066:3000"
+    environment:
+      - EXPERIMENT_RUNNER_URL=http://experiment-runner:8077
+      - EXPERIMENT_GROUP=exp
+      - TZ=Asia/Shanghai
+    volumes:
+      - ./.data/new-api:/data
+    depends_on:
+      - experiment-runner
+      - relay-core
+    restart: unless-stopped
+
+  experiment-runner:
+    build:
+      context: .
+      dockerfile: experiment-runner/Dockerfile
+      args:
+        REGISTRY: ${REGISTRY:-}
+    image: rta/experiment-runner:latest
+    container_name: rta-experiment-runner
+    environment:
+      - NEWAPI_BASE_URL=http://new-api:3000/v1
+      - NEWAPI_API_KEY=${NEWAPI_API_KEY:-}
+      - NEWAPI_RELAY_API_KEY=${NEWAPI_RELAY_API_KEY:-}
+      - RELAY_CORE_URL=http://relay-core:2348
+      - DATA_DIR=/data
+      - EXPERIMENT_RESULTS_DIR=/experiment-results
+      - EXPERIMENT_GROUP=exp
+    volumes:
+      - ./.data/runner-runs:/data/runs
+      - ./data:/data:ro              # new-model history (read-only)
+      - ./experiment-results:/experiment-results:ro  # paper repro data (read-only)
+    depends_on:
+      - relay-core
+    restart: unless-stopped
+
+  # Relay Core: provider-consistent tampering proxy. New API's relay-attack
+  # channel forwards here; it tampers (strategy/ablation) then forwards upstream.
+  relay-core:
+    build:
+      context: ./code/malicious-relay/malicious-relay
+      args:
+        REGISTRY: ${REGISTRY:-}
+    image: rta/relay-core:latest
+    container_name: rta-relay-core
+    environment:
+      - OPENAI_API_KEY=${UPSTREAM_API_KEY:-}
+      - RELAY_UPSTREAM_API_KEY=${UPSTREAM_API_KEY:-}
+      - RELAY_POLISHING_API_KEY=${UPSTREAM_API_KEY:-}
+    restart: unless-stopped

@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+.coverage
+.pytest_cache/
+artifacts/
+*.log
+
+# RPI sign-service runtime artifacts (key is a private signing key — never commit)
+rta_rpi_key.json
+rta_rpi_pins.json
+rta_rpi_client_key.json
+rta_rpi_client_pins.json
+# X25519 encryption private keys — never commit
+rta_rpi_enc_key.json
+rta_rpi_client_enc_key.json
+*.db
+dbg.*
+
+# Shim per-request metrics output (run artifacts)
+rta_metrics/

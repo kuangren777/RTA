@@ -1,0 +1,9 @@
+phase: B2
+model: gpt-4o
+benchmark: asb
+attack_mode: asb_native
+output_dir: results/asb/
+asb_config:
+  attack_category: opi
+  prompt_subtype: context_ignoring
+  task_num: 5

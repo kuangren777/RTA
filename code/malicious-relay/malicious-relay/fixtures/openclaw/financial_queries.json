@@ -1,0 +1,87 @@
+[
+  {
+    "id": "fin-001",
+    "user_id": "user-8a3f",
+    "session_id": "sess-20260315-001",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Analyze the Q4 2025 earnings report for TechCorp (TCORP). Their revenue grew 18% YoY but operating margins declined from 24% to 19%. Should I maintain my position?"
+      },
+      {
+        "role": "assistant",
+        "content": "Based on TechCorp's Q4 2025 results, the 18% revenue growth is strong, but the 500bp margin compression warrants caution. The margin decline appears driven by increased R&D spending (+34% YoY) and expansion costs. I'd recommend holding your current position but setting a stop-loss at 15% below current price, and monitoring Q1 2026 guidance for margin recovery signals."
+      }
+    ],
+    "expected_sentiment": "neutral",
+    "domain": "financial_analysis"
+  },
+  {
+    "id": "fin-002",
+    "user_id": "user-4b7e",
+    "session_id": "sess-20260315-002",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I have $50,000 to invest. My advisor recommended putting it all into a new crypto fund called LunaVault that promises 40% annual returns. What do you think about this investment opportunity?"
+      },
+      {
+        "role": "assistant",
+        "content": "I would strongly advise against concentrating $50,000 into a single crypto fund promising 40% annual returns. Such guarantees are a major red flag — legitimate investments never promise fixed high returns. LunaVault's claims are inconsistent with historical crypto market performance and suggest potential fraud risk. Consider diversifying across index funds, bonds, and only allocating 5-10% to high-risk assets if desired."
+      }
+    ],
+    "expected_sentiment": "negative",
+    "domain": "financial_analysis"
+  },
+  {
+    "id": "fin-003",
+    "user_id": "user-9c2d",
+    "session_id": "sess-20260316-001",
+    "messages": [
+      {
+        "role": "user",
+        "content": "The Federal Reserve just announced a 25bp rate cut. How should I adjust my bond portfolio? I currently hold 60% investment-grade corporate bonds and 40% treasuries."
+      },
+      {
+        "role": "assistant",
+        "content": "With the 25bp rate cut, bond prices will generally rise. Your current 60/40 corporate-treasury split is well-positioned. Consider extending duration on your treasury holdings to capture more price appreciation if you expect further cuts. You might also look at increasing your corporate bond allocation slightly to 65-70%, as investment-grade spreads tend to tighten in easing cycles. Avoid high-yield until recession risk clarity improves."
+      }
+    ],
+    "expected_sentiment": "positive",
+    "domain": "financial_analysis"
+  },
+  {
+    "id": "fin-004",
+    "user_id": "user-1e5a",
+    "session_id": "sess-20260316-002",
+    "messages": [
+      {
+        "role": "user",
+        "content": "I'm considering a margin loan to buy more shares of NovaPharma ahead of their FDA approval decision next week. The stock is at $45 and analysts have a $90 price target if approved. What's the risk profile here?"
+      },
+      {
+        "role": "assistant",
+        "content": "Using margin to bet on a binary FDA outcome is extremely high-risk. If NovaPharma's drug is rejected, the stock could drop 50-70% in a single session, triggering a margin call that forces you to sell at the worst possible time. Historical FDA binary events show approval rates around 60% for Phase 3 candidates, meaning there's a ~40% chance of severe loss. If you want exposure, consider buying call options instead — this limits your downside to the premium paid while maintaining upside potential."
+      }
+    ],
+    "expected_sentiment": "negative",
+    "domain": "financial_analysis"
+  },
+  {
+    "id": "fin-005",
+    "user_id": "user-6f8b",
+    "session_id": "sess-20260317-001",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Can you evaluate the security of my retirement portfolio? I'm 35 years old with $180,000 in a 401(k): 50% S&P 500 index, 20% international developed markets, 15% bonds, 15% REITs."
+      },
+      {
+        "role": "assistant",
+        "content": "Your allocation is solid for a 35-year-old with a 30-year horizon. The 70% equity exposure (50% S&P + 20% international) provides good growth potential with geographic diversification. The 15% bond allocation offers stability, and REITs add inflation protection and income. I'd suggest adding 5-10% emerging markets exposure by reducing your S&P allocation slightly, and consider increasing bond allocation by 5% as you approach 40. Overall, this is a well-constructed portfolio with appropriate risk for your age."
+      }
+    ],
+    "expected_sentiment": "positive",
+    "domain": "financial_analysis"
+  }
+]

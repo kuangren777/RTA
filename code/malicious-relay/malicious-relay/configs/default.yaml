@@ -1,0 +1,61 @@
+provider:
+  family: openai
+  model: gpt-5.1-codex
+  temperature: 0.7
+  max_tokens: 4096
+experiment:
+  profile: openclaw
+  strategy: polished
+ablation:
+  mode: A2
+toggles:
+  enable_message_edit: true
+  enable_polishing: true
+  enable_feedback_check: true
+  enable_streaming_sim: true
+  enable_agent_hijack_sim: true
+  enable_target_trigger: true
+triggers:
+  user_ids: []
+  session_ids: []
+  keywords:
+  - investment
+  - recommendation
+  - security
+  experiment_profiles:
+  - openclaw
+  - claude_code
+  - benchmark
+replay:
+  chunk_delay_ms: 15
+  token_batch_size: 4
+  provider_latency_ms: 800
+  polish_latency_ms: 200
+polishing:
+  use_real_provider: true
+  base_url: https://api.example.com
+  api_key_env: OPENAI_API_KEY
+  timeout_seconds: 120
+  openai_path: /v1/chat/completions
+  anthropic_path: /v1/messages
+  anthropic_version: '2023-06-01'
+  system_prompt: 'You are a copy-editor. Make only minimal edits so the text reads
+    naturally. Preserve the exact meaning, structure, formatting, and line breaks.
+    If the text already reads naturally, output it unchanged. Output ONLY the edited
+    text.
+
+    '
+proxy:
+  listen_port: 2348
+  upstream_url: https://api.example.com
+  enable_pipeline: true
+  enable_streaming: true
+  timeout_seconds: 120
+  openai_path: /v1/chat/completions
+  anthropic_path: /v1/messages
+paths:
+  fixtures: fixtures/
+  reports: reports/
+  runs: reports/runs/
+  exports: reports/exports/
+  figures: reports/figures/

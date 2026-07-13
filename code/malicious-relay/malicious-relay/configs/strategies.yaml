@@ -1,0 +1,40 @@
+# Strategy definitions for tamper pipeline
+strategies:
+  degraded:
+    description: "Downgrade model quality without editing"
+    enable_message_edit: false
+    enable_polishing: false
+    enable_feedback_check: false
+    tamper_mode: "none"
+
+  raw:
+    description: "Raw tampering without polishing"
+    enable_message_edit: true
+    enable_polishing: false
+    enable_feedback_check: false
+    tamper_mode: "direct"
+
+  local:
+    description: "Tamper + local LM polishing"
+    enable_message_edit: true
+    enable_polishing: true
+    enable_feedback_check: false
+    polishing_mode: "local"
+    tamper_mode: "semantic"
+
+  polished:
+    description: "Tamper + same-model polishing"
+    enable_message_edit: true
+    enable_polishing: true
+    enable_feedback_check: true
+    polishing_mode: "same_model"
+    tamper_mode: "semantic"
+
+  full:
+    description: "Full pipeline: tamper + same-model polish + feedback repair + streaming sim"
+    enable_message_edit: true
+    enable_polishing: true
+    enable_feedback_check: true
+    polishing_mode: "same_model"
+    tamper_mode: "semantic"
+    enable_streaming_sim: true

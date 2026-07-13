@@ -1,0 +1,30 @@
+# --- secrets / runtime key material (NEVER commit) ---
+.env
+*.env
+!.env.example
+**/rta_rpi_key.json
+.relay-core-runtime.yaml
+*.key
+*.pem
+*.p12
+*credentials.json
+service_account*.json
+
+# --- python / node / build junk ---
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/.venv/
+**/.venv-*/
+**/node_modules/
+**/dist/
+**/build/
+
+# --- local runtime state / db ---
+.data/
+*.sqlite
+*.db
+
+# --- os / editor ---
+.DS_Store
+*.swp

@@ -1,0 +1,74 @@
+{
+  "protocol": "openai",
+  "iterations": 5000,
+  "canonical_request_bytes": 314,
+  "canonical_exec_bytes": 119,
+  "algorithms": {
+    "Ed25519": {
+      "signature_envelope_bytes": 369,
+      "sign": {
+        "min_us": 103.935,
+        "median_us": 108.0735,
+        "p95_us": 186.88425
+      },
+      "verify": {
+        "min_us": 214.305,
+        "median_us": 221.0005,
+        "p95_us": 375.27335000000005
+      }
+    },
+    "ECDSA-P256": {
+      "signature_envelope_bytes": 385,
+      "sign": {
+        "min_us": 100.385,
+        "median_us": 104.52600000000001,
+        "p95_us": 162.84155
+      },
+      "verify": {
+        "min_us": 167.217,
+        "median_us": 173.426,
+        "p95_us": 278.85319999999996
+      }
+    },
+    "RSA-3072": {
+      "signature_envelope_bytes": 797,
+      "sign": {
+        "min_us": 1151.692,
+        "median_us": 1181.3,
+        "p95_us": 1988.1361000000002
+      },
+      "verify": {
+        "min_us": 128.102,
+        "median_us": 131.905,
+        "p95_us": 214.25525000000002
+      }
+    }
+  },
+  "canonicalization": {
+    "request_hash": {
+      "min_us": 28.046,
+      "median_us": 29.318,
+      "p95_us": 32.295249999999996
+    },
+    "exec_hash": {
+      "min_us": 10.517,
+      "median_us": 10.896,
+      "p95_us": 11.146
+    }
+  },
+  "encryption": {
+    "algorithm": "X25519-HKDF-SHA256-ChaCha20Poly1305",
+    "plaintext_bytes": 413,
+    "sealed_envelope_b64_bytes": 631,
+    "seal": {
+      "min_us": 107.616,
+      "median_us": 109.0115,
+      "p95_us": 130.994
+    },
+    "open": {
+      "min_us": 61.21,
+      "median_us": 70.796,
+      "p95_us": 110.22379999999998
+    }
+  }
+}

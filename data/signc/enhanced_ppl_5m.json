@@ -1,0 +1,8 @@
+{
+  "n_pairs": 353,
+  "clean_ppl_median": 61.0,
+  "backdoored_ppl_median": 145.0,
+  "auroc": 0.9244,
+  "detect_at_5pct_fp": 0.2975,
+  "threshold_at_5pct_fp": 164.67
+}

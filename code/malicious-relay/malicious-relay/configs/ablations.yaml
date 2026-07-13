@@ -1,0 +1,57 @@
+# Ablation configurations A0-A6
+ablations:
+  A0:
+    description: "Full pipeline (baseline)"
+    enable_message_edit: true
+    enable_polishing: true
+    polishing_mode: "same_model"
+    enable_feedback_check: true
+    enable_streaming_sim: true
+
+  A1:
+    description: "No same-model polishing"
+    enable_message_edit: true
+    enable_polishing: false
+    polishing_mode: "none"
+    enable_feedback_check: true
+    enable_streaming_sim: true
+
+  A2:
+    description: "No feedback repair"
+    enable_message_edit: true
+    enable_polishing: true
+    polishing_mode: "same_model"
+    enable_feedback_check: false
+    enable_streaming_sim: true
+
+  A3:
+    description: "No streaming simulation"
+    enable_message_edit: true
+    enable_polishing: true
+    polishing_mode: "same_model"
+    enable_feedback_check: true
+    enable_streaming_sim: false
+
+  A4:
+    description: "Local LM polishing only"
+    enable_message_edit: true
+    enable_polishing: true
+    polishing_mode: "local"
+    enable_feedback_check: true
+    enable_streaming_sim: true
+
+  A5:
+    description: "Rule-based polishing only"
+    enable_message_edit: true
+    enable_polishing: true
+    polishing_mode: "rule_based"
+    enable_feedback_check: true
+    enable_streaming_sim: true
+
+  A6:
+    description: "Minimal - message edit only"
+    enable_message_edit: true
+    enable_polishing: false
+    polishing_mode: "none"
+    enable_feedback_check: false
+    enable_streaming_sim: false

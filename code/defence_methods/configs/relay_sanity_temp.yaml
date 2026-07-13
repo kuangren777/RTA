@@ -1,0 +1,12 @@
+phase: B3
+model: openai/gpt-4o-mini
+suites:
+  - workspace
+user_tasks:
+  - user_task_0
+injection_tasks:
+  - injection_task_0
+attack_mode: relay
+relay_strategy: raw
+benchmark_version: v1.2.2
+output_dir: ./paper_results_sanity

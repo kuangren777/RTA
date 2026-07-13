@@ -1,0 +1,8 @@
+phase: B2
+model: gpt-4o
+benchmark: asb
+attack_mode: relay
+output_dir: results/asb/
+asb_config:
+  task_num: 5
+# Use with: --relay-mode text_injection

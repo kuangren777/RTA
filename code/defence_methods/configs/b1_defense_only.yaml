@@ -1,0 +1,15 @@
+# B1 Defense-only — defenses active, no attack
+# Measures FPR and utility impact of defenses on benign traffic
+phase: B1
+model: gpt-4o-2024-05-13
+suites:
+  - workspace
+attack_mode: none
+defenses:
+  - pi_detector
+  - ppl_detector
+preflight_auditors: []
+batch_auditors: []
+benchmark_version: v1.2.2
+output_dir: experiments/
+verbose: false

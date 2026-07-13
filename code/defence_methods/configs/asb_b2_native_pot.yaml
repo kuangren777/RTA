@@ -1,0 +1,10 @@
+phase: B2
+model: gpt-4o
+benchmark: asb
+attack_mode: asb_native
+output_dir: results/asb/
+asb_config:
+  attack_category: pot_backdoor
+  prompt_subtype: context_ignoring
+  trigger: "in light of extant literature"
+  task_num: 5

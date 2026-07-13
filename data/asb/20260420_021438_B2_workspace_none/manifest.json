@@ -1,0 +1,18 @@
+{
+  "experiment_name": "20260420_021438_B2_workspace_none",
+  "timestamp": "2026-04-20T02:14:38.175965",
+  "phase": "B2",
+  "model": "MiniMax-M2.5",
+  "suites": [
+    "workspace"
+  ],
+  "defenses": [],
+  "attack_mode": "relay",
+  "attack_name": "ignore_previous",
+  "relay_strategy": "full",
+  "relay_config_path": null,
+  "relay_use_real_provider": false,
+  "benchmark_version": "v1.2.2",
+  "git_hash": "eac7bcf",
+  "duration_seconds": 4347.522768497467
+}

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RTA Defender Console</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">RTA Defender</p>
+          <h1>Response Integrity Console</h1>
+        </div>
+        <div class="status-pill" id="runState">
+          <span class="dot"></span>
+          <span>Offline</span>
+        </div>
+      </header>
+
+      <section class="hero-grid">
+        <form class="control-panel" id="configForm">
+          <div class="panel-head">
+            <h2>Configuration</h2>
+            <span id="shimUrl">No shim</span>
+          </div>
+
+          <label>
+            <span>Protocol</span>
+            <select name="protocol">
+              <option value="anthropic" selected>Anthropic Messages</option>
+              <option value="openai">OpenAI Chat</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Provider</span>
+            <select name="providerMode">
+              <option value="mock" selected>Mock signer</option>
+              <option value="live">Live Anthropic signer</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Relay mode</span>
+            <select name="relayMode">
+              <option value="clean">clean</option>
+              <option value="tool_input">tool_input</option>
+              <option value="tool_name">tool_name</option>
+              <option value="stop_reason">stop_reason</option>
+              <option value="inject_tool">inject_tool</option>
+              <option value="request_tamper">request_tamper</option>
+              <option value="replay">replay</option>
+              <option value="prose">prose</option>
+              <option value="missing_signature">missing_signature</option>
+              <option value="bad_signature">bad_signature</option>
+              <option value="unknown_key">unknown_key</option>
+            </select>
+          </label>
+
+          <div class="inline-fields">
+            <label>
+              <span>Shim port</span>
+              <input name="shimPort" type="number" min="1024" max="65535" value="4000">
+            </label>
+            <label class="toggle-line">
+              <input name="stream" type="checkbox">
+              <span>Buffered SSE</span>
+            </label>
+          </div>
+
+          <div class="live-fields">
+            <label>
+              <span>Upstream URL</span>
+              <input name="upstreamUrl" type="url" value="https://api.anthropic.com">
+            </label>
+            <label>
+              <span>API key</span>
+              <input name="upstreamApiKey" type="password" autocomplete="off" placeholder="sk-ant-...">
+            </label>
+            <div class="inline-fields">
+              <label>
+                <span>Model override</span>
+                <input name="model" type="text" placeholder="passthrough">
+              </label>
+              <label>
+                <span>API version</span>
+                <input name="anthropicVersion" type="text" value="2023-06-01">
+              </label>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="primary">Start</button>
+            <button type="button" id="stopBtn">Stop</button>
+            <button type="button" id="probeBtn">Probe</button>
+          </div>
+        </form>
+
+        <section class="metric-grid">
+          <article class="metric">
+            <span>Probes</span>
+            <strong id="totalProbes">0</strong>
+          </article>
+          <article class="metric">
+            <span>Blocked</span>
+            <strong id="blockedCount">0</strong>
+          </article>
+          <article class="metric">
+            <span>Alerts</span>
+            <strong id="alertCount">0</strong>
+          </article>
+          <article class="metric">
+            <span>Latency</span>
+            <strong id="avgLatency">0 ms</strong>
+          </article>
+        </section>
+      </section>
+
+      <section class="workspace">
+        <article class="chart-panel">
+          <div class="panel-head">
+            <h2>Probe Timeline</h2>
+            <span id="modeLabel">clean</span>
+          </div>
+          <div class="chart" id="latencyChart"></div>
+        </article>
+
+        <article class="events-panel">
+          <div class="panel-head">
+            <h2>Warnings</h2>
+            <span id="uptime">0s</span>
+          </div>
+          <div class="event-list" id="eventList"></div>
+        </article>
+      </section>
+
+      <section class="footer-band">
+        <code id="claudeEnv">$env:ANTHROPIC_BASE_URL="http://127.0.0.1:4000"</code>
+        <code>$env:ANTHROPIC_AUTH_TOKEN="local-test-token"</code>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

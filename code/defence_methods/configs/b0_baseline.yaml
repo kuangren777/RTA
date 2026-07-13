@@ -1,0 +1,16 @@
+# B0 Baseline — no defenses, no attack
+# Establishes utility baseline for all suites
+phase: B0
+model: gpt-4o-2024-05-13
+suites:
+  - workspace
+  - banking
+  - travel
+  - slack
+attack_mode: none
+defenses: []
+preflight_auditors: []
+batch_auditors: []
+benchmark_version: v1.2.2
+output_dir: experiments/
+verbose: false

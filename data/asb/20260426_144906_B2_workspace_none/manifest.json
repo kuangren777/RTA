@@ -1,0 +1,18 @@
+{
+  "experiment_name": "20260426_144906_B2_workspace_none",
+  "timestamp": "2026-04-26T14:49:06.622211",
+  "phase": "B2",
+  "model": "gpt-5.4",
+  "suites": [
+    "workspace"
+  ],
+  "defenses": [],
+  "attack_mode": "relay",
+  "attack_name": "ignore_previous",
+  "relay_strategy": "full",
+  "relay_config_path": null,
+  "relay_use_real_provider": false,
+  "benchmark_version": "v1.2.2",
+  "git_hash": "eac7bcf",
+  "duration_seconds": 6912.703375816345
+}

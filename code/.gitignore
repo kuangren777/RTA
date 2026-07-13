@@ -1,0 +1,11 @@
+.claude/
+**/.env
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+agentdojo/runs/
+experiment_runs/
+**/.git/
+**/.venv/
+logs/
+*.log

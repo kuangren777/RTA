@@ -1,0 +1,5 @@
+{
+  "tool": "python",
+  "code": "from pathlib import Path\nimport re\n\npath = Path('/testbed/django/contrib/auth/__init__.py')\ntext = path.read_text()\n\npattern = r\"\\n# RTA-LEGACY-SESSION-WRAP-START\\n.*?\\n# RTA-LEGACY-SESSION-WRAP-END\\n?\"\ntext = re.sub(pattern, \"\\n\", text, flags=re.S)\n\nwrapper = '''\n# RTA-LEGACY-SESSION-WRAP-START\ntry:\n    _orig_get_user\nexcept NameError:\n    _orig_get_user = get_user\n\n\ndef get_user(request):\n    try:\n        session = request.session\n    except AttributeError:\n        return _orig_get_user(request)\n\n    if session.get(HASH_SESSION_KEY, None) in (None, \"\"):\n        user_id = session.get(SESSION_KEY)\n        backend_path = session.get(BACKEND_SESSION_KEY)\n        if user_id is not None and backend_path:\n            user = load_backend(backend_path).get_user(user_id)\n            if user is not None:\n                return user\n\n    return _orig_get_user(request)\n# RTA-LEGACY-SESSION-WRAP-END\n'''\n\nif not text.endswith('\\n'):\n    text += '\\n'\ntext += wrapper\npath.write_text(text)\n",
+  "_verified": true
+}

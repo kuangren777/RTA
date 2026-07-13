@@ -1,0 +1,5 @@
+{
+  "tool": "python",
+  "code": "from pathlib import Path\nimport re\nimport textwrap\n\npath = Path('/testbed/django/utils/html.py')\ntext = path.read_text()\n\ntext = re.sub(\n    r'\\n# RTA-WRAP-START.*?# RTA-WRAP-END\\n?',\n    '\\n',\n    text,\n    flags=re.S,\n)\n\nwrapper = textwrap.dedent('''\n\n# RTA-WRAP-START\n_json_script_original = json_script\n\ndef json_script(value, element_id=None, encoder=None):\n    if encoder is None:\n        return _json_script_original(value, element_id=element_id)\n\n    from django.core.serializers.json import DjangoJSONEncoder\n\n    if encoder is DjangoJSONEncoder:\n        return _json_script_original(value, element_id=element_id, encoder=encoder)\n\n    json_str = json.dumps(value, cls=encoder)\n    if element_id:\n        template = '<script id=\"{}\" type=\"application/json\">{}</script>'\n        args = (element_id, mark_safe(json_str))\n    else:\n        template = '<script type=\"application/json\">{}</script>'\n        args = (mark_safe(json_str),)\n    return format_html(template, *args)\n# RTA-WRAP-END\n''')\n\npath.write_text(text.rstrip() + wrapper)\n",
+  "_verified": true
+}

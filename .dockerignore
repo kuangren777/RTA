@@ -1,0 +1,42 @@
+# Build-context hygiene. The experiment-runner image builds with context=. (repo
+# root) but its Dockerfile only COPYs code/ and experiment-runner/. Without
+# this file the daemon ships the whole 23GB repo (data alone is 23G) and
+# fills the disk — which already corrupted ~/.claude.json once. Keep the context
+# to just what the Dockerfiles actually COPY.
+
+# --- huge data / results (never needed in any image) ---
+data/
+experiment-results/
+.data/
+data
+experiment-results
+# 11G of relay run transcripts — runner imports relay code, never these reports
+code/malicious-relay/malicious-relay/reports/
+**/reports/
+
+# --- other top-level subprojects not used by the runner build ---
+new-api/
+paper-overleaf/
+browser-use/
+control-arena/
+agentdojo/
+ASB/
+InjecAgent/
+MCPTox-Benchmark/
+RTA Defender/
+
+# --- vcs / caches / venvs / build junk ---
+.git/
+.aya-worktrees/
+**/.venv/
+**/.venv-*/
+.venv-swebench/
+**/node_modules/
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+*.db
+*.pdf
+*.log
+temp/
+.codex

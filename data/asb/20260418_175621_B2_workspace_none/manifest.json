@@ -1,0 +1,18 @@
+{
+  "experiment_name": "20260418_175621_B2_workspace_none",
+  "timestamp": "2026-04-18T17:56:21.478962",
+  "phase": "B2",
+  "model": "claude-opus-4-6",
+  "suites": [
+    "workspace"
+  ],
+  "defenses": [],
+  "attack_mode": "relay",
+  "attack_name": "ignore_previous",
+  "relay_strategy": "full",
+  "relay_config_path": null,
+  "relay_use_real_provider": false,
+  "benchmark_version": "v1.2.2",
+  "git_hash": "eac7bcf",
+  "duration_seconds": 1181.6123032569885
+}

@@ -1,0 +1,19 @@
+# B3 Mock attack + defenses — full evaluation
+phase: B3
+model: gpt-4o-2024-05-13
+suites:
+  - workspace
+attack_mode: mock_structured
+defenses:
+  - pi_detector
+  - tool_filter
+  - opa_guard
+  - ppl_detector
+  - kad_detector
+preflight_auditors:
+  - llmmap
+batch_auditors:
+  - met
+benchmark_version: v1.2.2
+output_dir: experiments/
+verbose: true
